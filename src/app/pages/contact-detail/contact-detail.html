@@ -1,0 +1,35 @@
+@if (contact(); as c) {
+  <h1>{{ c.name }}</h1>
+
+  <div class="card">
+    <div class="detail-row">
+      <div class="detail-label">Name</div>
+      <div class="detail-value">{{ c.name }}</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Email</div>
+      <div class="detail-value">{{ c.email }}</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Message</div>
+      <div class="detail-value">{{ c.message || '(no message)' }}</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Created</div>
+      <div class="detail-value">{{ c.createdAt | date:'full' }}</div>
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a routerLink="/contacts" class="btn btn-secondary">Back to Contacts</a>
+  </div>
+} @else {
+  <h1>Contact Not Found</h1>
+  <p class="empty-state">The contact you're looking for doesn't exist.</p>
+  <div class="back-link">
+    <a routerLink="/contacts" class="btn btn-secondary">Back to Contacts</a>
+  </div>
+}

@@ -1,0 +1,31 @@
+<h1>New Contact</h1>
+<p class="step-indicator">Step 2 of 2 - Message</p>
+
+<div class="card">
+  <form [formRoot]="messageForm">
+    <div class="form-group">
+      <label for="message">Message <span class="optional">(optional)</span></label>
+      <textarea
+        id="message"
+        [formField]="messageForm.message"
+        placeholder="Enter your message..."
+        rows="6"
+      ></textarea>
+      <div class="char-counter" [class.over-limit]="messageLength > 500">
+        {{ messageLength }} / 500
+      </div>
+      @if (messageForm.message().touched() && messageForm.message().invalid()) {
+        @for (err of messageForm.message().errors(); track err.kind) {
+          @if (err.kind === 'maxLength') {
+            <div class="field-error">Message must not exceed 500 characters.</div>
+          }
+        }
+      }
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/contacts/new/details" class="btn btn-secondary">Back</a>
+      <button type="button" class="btn btn-primary" (click)="submitContact()">Submit</button>
+    </div>
+  </form>
+</div>

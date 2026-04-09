@@ -1,0 +1,15 @@
+<header class="app-header">
+  <nav>
+    <a routerLink="/contacts" class="nav-brand">
+      Contact Center
+    </a>
+    <div class="nav-links">
+      <a routerLink="/contacts" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Contacts
+      </a>
+      <a routerLink="/contacts/new/details" routerLinkActive="active">
+        New Contact
+      </a>
+    </div>
+  </nav>
+</header>

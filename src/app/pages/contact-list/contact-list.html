@@ -1,0 +1,43 @@
+<div class="list-header">
+  <h1>Contacts</h1>
+  <a routerLink="/contacts/new/details" class="btn btn-primary">+ New Contact</a>
+</div>
+
+<input
+  type="text"
+  class="search-input"
+  placeholder="Search by name or email..."
+  [value]="searchTerm()"
+  (input)="searchTerm.set($any($event.target).value)"
+/>
+
+@if (filteredContacts().length === 0) {
+  <div class="empty-state">
+    @if (searchTerm()) {
+      <p>No contacts match your search.</p>
+    } @else {
+      <p>No contacts yet. Create your first one!</p>
+    }
+  </div>
+} @else {
+  <div class="card table-card">
+    <table class="contact-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (contact of filteredContacts(); track contact.id) {
+          <tr>
+            <td><a [routerLink]="['/contacts', contact.id]">{{ contact.name }}</a></td>
+            <td>{{ contact.email }}</td>
+            <td>{{ contact.createdAt | date:'medium' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

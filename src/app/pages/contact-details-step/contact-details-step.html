@@ -1,0 +1,38 @@
+<h1>New Contact</h1>
+<p class="step-indicator">Step 1 of 2 - Details</p>
+
+<div class="card">
+  <form [formRoot]="detailsForm">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" [formField]="detailsForm.name" placeholder="Enter full name" />
+      @if (detailsForm.name().touched() && detailsForm.name().invalid()) {
+        @for (err of detailsForm.name().errors(); track err.kind) {
+          @if (err.kind === 'required') {
+            <div class="field-error">Name is required.</div>
+          }
+        }
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" [formField]="detailsForm.email" placeholder="Enter email address" />
+      @if (detailsForm.email().touched() && detailsForm.email().invalid()) {
+        @for (err of detailsForm.email().errors(); track err.kind) {
+          @if (err.kind === 'required') {
+            <div class="field-error">Email is required.</div>
+          }
+          @if (err.kind === 'email') {
+            <div class="field-error">Please enter a valid email address.</div>
+          }
+        }
+      }
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/contacts" class="btn btn-secondary">Cancel</a>
+      <button type="button" class="btn btn-primary" (click)="goToStep2()">Next</button>
+    </div>
+  </form>
+</div>
